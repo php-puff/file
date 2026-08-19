@@ -1,0 +1,52 @@
+{
+    "name": "puff/file",
+    "description": "Lightweight native PHP filesystem component",
+    "type": "library",
+    "keywords": [
+        "php",
+        "file",
+        "filesystem",
+        "storage",
+        "puff"
+    ],
+    "license": "MIT",
+    "require": {
+        "ext-fileinfo": "*",
+        "puff/di": "dev-main",
+        "php": "^8.2"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "classmap": [
+            "src/Facades"
+        ],
+        "psr-4": {
+            "Puff\\File\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Puff\\File\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "puff": {
+            "providers": [
+                "Puff\\File\\ServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "preferred-install": "dist",
+        "sort-packages": true
+    },
+    "scripts": {
+        "analyse": "phpstan analyse src tests --level=8 --no-progress",
+        "test": "phpunit tests"
+    }
+}
